@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.python-version
+venv/
+ENV/
+env/
+.venv/
+
+# Packages
+*.egg
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+build/
+dist/
+
+# Test output
+.pytest_cache/
+
+# Virtual environment
+.venv/
+
+# Environment variables
+.env
+.env.*
+
+# IDEs / editors
+.vscode/
+.idea/
+*.swp
+*~
+
+# Logs
+*.log
+
+# System files
+.DS_Store
