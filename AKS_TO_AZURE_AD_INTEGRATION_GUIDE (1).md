@@ -1,8 +1,28 @@
-# AKS Graph Reader — Sample App
+# AKS to Azure AD (Entra ID) Integration Guide
 
-Minimal FastAPI app demonstrating **Azure Workload Identity + Microsoft Graph
-app-only permissions**. Runs in AKS, has no secrets, and fetches Entra ID
-user profile data (location, department, address, etc.).
+A working sample demonstrating **Azure Workload Identity + Microsoft Graph
+app-only permissions**. An app running in AKS authenticates directly to
+Microsoft Entra ID — no secrets or certificates stored — and fetches Entra
+ID user profile data (location, department, address, etc.) via Microsoft
+Graph.
+
+## Purpose
+
+This project exists to practically demonstrate how a workload running
+inside AKS can authenticate directly to Microsoft Entra ID **without
+storing any secrets or certificates**, and use that identity to read
+employee data (location, department, address, job title) from Microsoft
+Graph.
+
+It's meant as a learning/portfolio project covering:
+- Setting up **AKS Workload Identity Federation** end-to-end
+- Understanding the difference between **App Registration** and
+  **Service Principal**, and why both are needed
+- Using **app-only Graph permissions** (vs. delegated/user-context auth)
+  to fetch directory data
+- Recognizing common failure points (OIDC issuer setup, federated
+  credential subject/issuer mismatches, admin consent) that come up in
+  real Azure AD + Kubernetes integrations
 
 > **Status: verified working end-to-end in AKS.** Pod → federated token →
 > Entra ID → Graph API → real tenant data, confirmed via `/whoami` and
